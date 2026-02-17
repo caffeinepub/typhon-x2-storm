@@ -1,0 +1,88 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Typhon X2 Storm — Frontend build/deploy stabilization",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Address the frontend-side root causes contributing to the prior build/deployment failure so the overall pipeline can complete cleanly.",
+      "acceptanceCriteria": [
+        "A clean build completes without errors for both frontend and backend canisters.",
+        "A deployment run completes successfully without manual intervention.",
+        "Any discovered root cause is addressed in code/config (not just retried)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove build-blocking frontend issues discovered during root-cause analysis (e.g., strict TypeScript unused imports) to ensure the frontend portion of a clean build succeeds."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Validate and, if necessary, correct any statically referenced asset paths (notably Open Graph tags) so the frontend build/deploy does not fail due to missing static files."
+        },
+        {
+          "path": "frontend/public/assets/generated/og-image.dim_1200x630.png",
+          "operation": "create",
+          "description": "Ensure the Open Graph image referenced by frontend/index.html exists at build time and is included in the deployed static output."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Fix TypeScript build-breaking issues in the frontend (including unused imports under strict settings).",
+      "acceptanceCriteria": [
+        "Frontend typecheck/build completes with zero errors and zero unused-import build failures.",
+        "No user-facing content or layout regressions are introduced by cleanup changes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the unused import(s) (e.g., the unused useEffect/React import patterns) and ensure the file compiles cleanly under strict TypeScript/noUnusedLocals settings without altering UI output."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Ensure all statically referenced generated assets exist under frontend/public/assets/generated and ship with the build output.",
+      "acceptanceCriteria": [
+        "All files referenced from /assets/generated/... exist in frontend/public/assets/generated at build time.",
+        "The deployed site loads without 404s for the generated assets referenced by index.html and the UI sections."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hero-bg.dim_2400x1350.png",
+          "operation": "create",
+          "description": "Add the generated hero background asset so static references (e.g., HeroSection background and gallery media) resolve at build/deploy time."
+        },
+        {
+          "path": "frontend/public/assets/generated/excavator-icons.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated excavator icon set asset so static references (e.g., CTA section background and gallery media) resolve at build/deploy time."
+        },
+        {
+          "path": "frontend/public/assets/generated/divider-texture.dim_2400x300.png",
+          "operation": "create",
+          "description": "Add the generated divider texture asset so static references (e.g., highlights/features section dividers and gallery media) resolve at build/deploy time."
+        },
+        {
+          "path": "frontend/public/assets/generated/og-image.dim_1200x630.png",
+          "operation": "create",
+          "description": "Add the generated Open Graph image asset so static references in frontend/index.html resolve at build/deploy time."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Verify the Open Graph and Twitter meta image references point to existing files under frontend/public/assets/generated (including frontend/public/assets/generated/og-image.dim_1200x630.png)."
+        },
+        {
+          "path": "frontend/src/constants/media.ts",
+          "operation": "modify",
+          "description": "Confirm the gallery image src values only reference files that exist under frontend/public/assets/generated to prevent runtime 404s after deployment."
+        }
+      ]
+    }
+  ]
+}

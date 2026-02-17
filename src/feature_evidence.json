@@ -1,0 +1,57 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-identify-the-root-cause-of-the-previous-build-deployment-failure-and-apply-a-fix-so-that-a-clean-build-and-deployment-completes-successfully",
+      "featureTitle": "Identify the root cause of the previous build/deployment failure and apply a fix so that a clean build and deployment completes successfully.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-any-typescript-build-breaking-issues-in-the-frontend-including-removing-unused-imports-that-can-fail-builds-under-strict-settings-e-g-the-unused-react-import-in-frontend-src-app-tsx",
+      "featureTitle": "Fix any TypeScript build-breaking issues in the frontend, including removing unused imports that can fail builds under strict settings (e.g., the unused React import in frontend/src/App.tsx).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-all-statically-referenced-generated-assets-used-by-the-frontend-including-open-graph-image-paths-in-frontend-index-html-exist-under-frontend-public-assets-generated-and-are-included-in-the-build-output",
+      "featureTitle": "Ensure all statically referenced generated assets used by the frontend (including Open Graph image paths in frontend/index.html) exist under frontend/public/assets/generated and are included in the build output.",
+      "files": [],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

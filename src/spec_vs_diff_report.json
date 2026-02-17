@@ -1,0 +1,40 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T18:50:35.289Z",
+  "summary": "Diff adds a minimal backend status query and removes the unused React import in App.tsx, but does not show changes that ensure generated static assets exist or that the root cause of the failed build/deploy was identified and fixed. Also includes an unrelated modification to project_state.json.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Identify the root cause of the previous build/deployment failure and apply a fix so that a clean build and deployment completes successfully.",
+      "reason": "The diff shows code edits (adding a backend method and cleaning App.tsx) but does not provide evidence of identifying the prior failure's root cause or making any build/deploy configuration changes that address it end-to-end.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Ensure all statically referenced generated assets used by the frontend (including Open Graph image paths in frontend/index.html) exist under frontend/public/assets/generated and are included in the build output.",
+      "reason": "No assets were added under frontend/public/assets/generated and no changes to index.html/build asset handling are shown.",
+      "evidence": [
+        "<file-diff>: Added files: none; Modified files: backend/main.mo, frontend/src/App.tsx, project_state.json"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Modified project metadata/state file (project_state.json) unrelated to the build/deployment fix requirements.",
+      "reason": "BuildRequest requirements only target fixing build/deploy issues, TypeScript build breaks, backend candid validity, and ensuring generated assets exist; updating project_state.json is not requested.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend/src/App.tsx",
+    "project_state.json"
+  ]
+}

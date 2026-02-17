@@ -1,0 +1,114 @@
+{
+  "kind": "build_request",
+  "title": "Recheck and fix failed build/deployment",
+  "projectName": "Typhon X2 Storm",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Identify the root cause of the previous build/deployment failure and apply a fix so that a clean build and deployment completes successfully.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "🙏 Deployment didn't complete\n\n Deployment error",
+          "recheck"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A clean build completes without errors for both frontend and backend canisters.",
+        "A deployment run completes successfully without manual intervention.",
+        "Any discovered root cause is addressed in code/config (not just retried)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Fix any TypeScript build-breaking issues in the frontend, including removing unused imports that can fail builds under strict settings (e.g., the unused React import in frontend/src/App.tsx).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Deployment error",
+          "recheck"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend typecheck/build completes with zero errors and zero unused-import build failures.",
+        "No user-facing content or layout regressions are introduced by cleanup changes."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Ensure the backend canister compiles and exposes a valid Candid interface; if an empty actor causes build/deploy issues in this environment, add a minimal public method (e.g., a health/status query) to backend/main.mo.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Deployment error",
+          "recheck"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend canister compiles successfully.",
+        "Candid interface is generated/available and frontend actor generation remains functional.",
+        "If a minimal method is added, it returns a stable, deterministic value (e.g., \"ok\")."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Ensure all statically referenced generated assets used by the frontend (including Open Graph image paths in frontend/index.html) exist under frontend/public/assets/generated and are included in the build output.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Deployment error",
+          "recheck"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All files referenced from /assets/generated/... exist in frontend/public/assets/generated at build time.",
+        "The deployed site loads without 404s for the generated assets referenced by index.html and the UI sections."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (read-only).",
+    "Do not edit immutable hook/bootstrap files: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Respect the single-actor backend architecture: all Motoko logic must remain in backend/main.mo; only create backend/migration.mo if state migration is required."
+  ],
+  "nonGoals": [
+    "Do not add new product sections or change product information/content as part of this fix.",
+    "Do not introduce new external services, databases, or third-party authentication beyond Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Premium industrial hero background with subtle texture and lighting (hero-bg.dim_2400x1350.png)",
+      "High-detail excavator silhouette/outline icon set, cohesive line style (excavator-icons.dim_512x512.png)",
+      "Dark metallic section divider/texture strip (divider-texture.dim_2400x300.png)",
+      "Open Graph share image with premium product-centric composition (og-image.dim_1200x630.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

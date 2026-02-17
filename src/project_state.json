@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Design and build a high-end product showcase website/page for the Typhon Terror X2 Storm mini excavator, featuring detailed product information and premium UI animations.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Deployment/build did not complete successfully (deployment error reported)."
+  ],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- Premium industrial hero background with subtle texture and lighting (hero-bg.dim_2400x1350.png)\n- High-detail excavator silhouette/outline icon set, cohesive line style (excavator-icons.dim_512x512.png)\n- Dark metallic section divider/texture strip (divider-texture.dim_2400x300.png)\n- Open Graph share image with premium product-centric composition (og-image.dim_1200x630.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-high-end-single-product-showcase-website-page-for-the-typhon-terror-x2-storm-mini-excavator-using-the-product-url-as-the-source-reference-https-typhonmachinery-com-product-typhon-terror-x2-storm-mini-excavator-2-5-ton-diesel-kubota-v1505-25hp-engine-usa",
+      "title": "Create a high-end, single-product showcase website/page for the Typhon Terror X2 Storm mini excavator using the product URL as the source reference: https://typhonmachinery.com/product/typhon-terror-x2-storm-mini-excavator-2-5-ton-diesel-kubota-v1505-25hp-engine-usa/",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-premium-ui-layout-with-clear-information-architecture-for-a-high-end-product-detail-experience-including-at-minimum-hero-key-highlights-technical-specifications-feature-details-media-gallery-and-a-strong-cta-section",
+      "title": "Implement a premium UI layout with clear information architecture for a high-end product detail experience, including (at minimum) Hero, Key Highlights, Technical Specifications, Feature Details, Media/Gallery, and a strong CTA section.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-high-end-ui-animations-and-motion-polish-across-the-page-e-g-page-load-transitions-scroll-triggered-reveals-subtle-parallax-hover-micro-interactions-while-keeping-performance-smooth-and-avoiding-motion-overload",
+      "title": "Add high-end UI animations and motion polish across the page (e.g., page-load transitions, scroll-triggered reveals, subtle parallax, hover micro-interactions) while keeping performance smooth and avoiding motion overload.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-one-coherent-high-end-visual-theme-color-palette-typography-scale-spacing-and-component-styling-consistently-across-the-entire-ui",
+      "title": "Define and apply one coherent, high-end visual theme (color palette, typography scale, spacing, and component styling) consistently across the entire UI.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-media-gallery-experience-suitable-for-a-premium-product-page-image-grid-lightbox-modal-viewing-optional-short-video-embed-area-if-available-to-showcase-the-excavator-visually",
+      "title": "Create a media/gallery experience suitable for a premium product page (image grid, lightbox/modal viewing, optional short video embed area if available) to showcase the excavator visually.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-seo-and-share-metadata-for-the-product-page-document-title-description-open-graph-twitter-cards-using-english-user-facing-text",
+      "title": "Add basic SEO and share metadata for the product page (document title, description, Open Graph/Twitter cards) using English user-facing text.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-a-high-end-footer-and-minimal-top-navigation-suitable-for-a-single-product-showcase-e-g-section-links-for-specs-features-gallery-cta-with-smooth-scrolling",
+      "title": "Include a high-end footer and minimal top navigation suitable for a single-product showcase (e.g., section links for Specs/Features/Gallery/CTA) with smooth scrolling.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-page-s-visual-direction-to-feel-more-creatively-product-led-more-cinematic-and-distinctive-while-staying-consistent-with-the-existing-industrial-luxury-dark-theme-update-section-backgrounds-accents-and-typography-treatment-to-create-clearer-visual-variety-between-hero-highlights-specs-features-gallery-and-cta-without-changing-the-underlying-product-information",
+      "title": "Enhance the page’s visual direction to feel more creatively “product-led” (more cinematic and distinctive) while staying consistent with the existing industrial-luxury dark theme—update section backgrounds, accents, and typography treatment to create clearer visual variety between Hero, Highlights, Specs, Features, Gallery, and CTA without changing the underlying product information.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-product-showcase-section-that-presents-the-typhon-terror-x2-storm-more-creatively-than-a-standard-text-section-e-g-a-hero-style-product-panel-with-layered-imagery-animated-callouts-and-or-a-scroll-step-based-feature-spotlight-that-highlights-key-selling-points-from-existing-product-highlights-features-data-place-this-new-section-between-the-hero-and-highlights-sections-and-add-it-to-the-top-navigation-for-smooth-scrolling",
+      "title": "Add a new “Product Showcase” section that presents the Typhon Terror X2 Storm more creatively than a standard text section (e.g., a hero-style product panel with layered imagery, animated callouts, and/or a scroll/step-based feature spotlight that highlights key selling points from existing PRODUCT/highlights/features data). Place this new section between the Hero and Highlights sections, and add it to the top navigation for smooth scrolling.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-upgrade-the-media-gallery-presentation-to-feel-more-premium-and-creative-improve-the-grid-composition-e-g-varied-tile-sizes-or-a-curated-layout-add-richer-hover-states-and-enhance-the-lightbox-viewing-experience-with-clearer-caption-metadata-styling-while-keeping-existing-keyboard-navigation-and-close-behaviors-intact",
+      "title": "Upgrade the media/gallery presentation to feel more premium and creative: improve the grid composition (e.g., varied tile sizes or a curated layout), add richer hover states, and enhance the lightbox viewing experience with clearer caption/metadata styling while keeping existing keyboard navigation and close behaviors intact.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-incorporate-additional-high-end-visual-assets-textures-overlays-dividers-as-static-images-and-use-them-in-the-new-product-showcase-section-and-or-as-section-background-accents-store-these-assets-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Generate and incorporate additional high-end visual assets (textures/overlays/dividers) as static images and use them in the new Product Showcase section and/or as section background accents. Store these assets under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-identify-the-root-cause-of-the-previous-build-deployment-failure-and-apply-a-fix-so-that-a-clean-build-and-deployment-completes-successfully",
+      "title": "Identify the root cause of the previous build/deployment failure and apply a fix so that a clean build and deployment completes successfully.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-any-typescript-build-breaking-issues-in-the-frontend-including-removing-unused-imports-that-can-fail-builds-under-strict-settings-e-g-the-unused-react-import-in-frontend-src-app-tsx",
+      "title": "Fix any TypeScript build-breaking issues in the frontend, including removing unused imports that can fail builds under strict settings (e.g., the unused React import in frontend/src/App.tsx).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-statically-referenced-generated-assets-used-by-the-frontend-including-open-graph-image-paths-in-frontend-index-html-exist-under-frontend-public-assets-generated-and-are-included-in-the-build-output",
+      "title": "Ensure all statically referenced generated assets used by the frontend (including Open Graph image paths in frontend/index.html) exist under frontend/public/assets/generated and are included in the build output.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a high-end website/product page design for the Typhon Terror X2 Storm mini excavator with detailed product info, premium UI, and animations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Enhance the page with a more creative, visually distinctive product presentation and styling (more dynamic product showcasing and overall look/feel)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Ensure the backend canister compiles and exposes a valid Candid interface; if an empty actor causes build/deploy issues in this environment, add a minimal public method (e.g., a health/status query) to backend/main.mo.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Typhon X2 Storm",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

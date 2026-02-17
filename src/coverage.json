@@ -1,0 +1,86 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T18:50:35.293Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-12",
+        "summary": "Identify the root cause of the previous build/deployment failure and apply a fix so that a clean build and deployment completes successfully.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/index.html",
+          "frontend/public/assets/generated/og-image.dim_1200x630.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/public/assets/generated/og-image.dim_1200x630.png"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Fix any TypeScript build-breaking issues in the frontend, including removing unused imports that can fail builds under strict settings (e.g., the unused React import in frontend/src/App.tsx).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Ensure the backend canister compiles and exposes a valid Candid interface; if an empty actor causes build/deploy issues in this environment, add a minimal public method (e.g., a health/status query) to backend/main.mo.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Ensure all statically referenced generated assets used by the frontend (including Open Graph image paths in frontend/index.html) exist under frontend/public/assets/generated and are included in the build output.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/hero-bg.dim_2400x1350.png",
+          "frontend/public/assets/generated/excavator-icons.dim_512x512.png",
+          "frontend/public/assets/generated/divider-texture.dim_2400x300.png",
+          "frontend/public/assets/generated/og-image.dim_1200x630.png",
+          "frontend/index.html",
+          "frontend/src/constants/media.ts"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/hero-bg.dim_2400x1350.png",
+          "frontend/public/assets/generated/excavator-icons.dim_512x512.png",
+          "frontend/public/assets/generated/divider-texture.dim_2400x300.png",
+          "frontend/public/assets/generated/og-image.dim_1200x630.png"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/divider-texture.dim_2400x300.png",
+    "frontend/public/assets/generated/excavator-icons.dim_512x512.png",
+    "frontend/public/assets/generated/hero-bg.dim_2400x1350.png",
+    "frontend/public/assets/generated/og-image.dim_1200x630.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
